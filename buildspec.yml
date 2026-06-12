@@ -1,0 +1,24 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing
+
+  pre_build:
+    commands:
+      - echo Running Tests
+      - python -m py_compile app.py
+
+  build:
+    commands:
+      - echo Building Docker Image
+      - docker build -t devops-app .
+
+  post_build:
+    commands:
+      - echo Build Successful
+
+artifacts:
+  files:
+    - '**/*'
